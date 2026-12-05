@@ -64,16 +64,9 @@ def edit(request, artist_id):
         'artist': artist,
     })
 
-
-def admin_check(user):
-    return user.username.__eq__('bob') and user.email.__eq__("bob@sull.com")
-
 @login_required
 @group_required('ADMIN')
 def create(request):
-    if not request.user.is_authenticated or not request.user.has_perm('add_artist'):
-        return redirect(f"{settings.LOGIN_URL}?next={request.path}")
-
     form = ArtistForm(request.POST or None)
     if request.method == 'POST':
         if form.is_valid():
@@ -91,7 +84,6 @@ def create(request):
 
 @login_required
 @group_required('ADMIN')
-@permission_required('catalog.can_delete', raise_exception=True)
 def delete(request, artist_id):
     artist = get_object_or_404(Artist, id=artist_id)
     if request.method == "POST":
