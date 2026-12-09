@@ -7,4 +7,5 @@ from .location import *
 from .reservation import *
 from .show import *
 from .representation import *
+from .review import *
 
